@@ -28,6 +28,7 @@ misc = { path = "modules/crates/misc" }
 moderation = { path = "modules/crates/moderation" }
 music = { path = "modules/crates/music" }
 palworld = { path = "modules/crates/palworld" }
+party = { path = "modules/crates/party" }
 patreon = { path = "modules/crates/patreon" }
 reaction-roles = { path = "modules/crates/reaction-roles" }
 suggestions = { path = "modules/crates/suggestions" }
