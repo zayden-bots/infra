@@ -11,6 +11,7 @@ zayden-graphics = { path = "platform/zayden-graphics" }
 [patch."https://github.com/zayden-bots/modules"]
 accounts = { path = "modules/crates/accounts" }
 ai = { path = "modules/crates/ai" }
+arcade = { path = "modules/crates/arcade" }
 deadlock = { path = "modules/crates/deadlock" }
 destiny2 = { path = "modules/crates/destiny2" }
 family = { path = "modules/crates/family" }
