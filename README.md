@@ -84,7 +84,7 @@ Compose reads `RUST_LOG` (default `info`), `IMAGE_TAG` (default `latest`), `METR
 |---|---|---|---|---|
 | `zayden` | `ghcr.io/zayden-bots/zayden:${IMAGE_TAG:-latest}` | `.env`, `zayden.env` | 9100 | 1 GiB memory reservation, `palworld_uploads` volume; needs `CUSTOM_BOT_KEYS` and `CUSTOM_BOT_ACTIVE_KEY` so other bots can copy its emojis |
 | `llamabot` | `ghcr.io/zayden-bots/llama:${IMAGE_TAG:-latest}` | `.env`, `llamabot.env` | 9102 | Zayden's modules plus llamad2; see below |
-| `maria` | `ghcr.io/zayden-bots/maria:${IMAGE_TAG:-latest}` | `.env`, `maria.env` | 9104 | profile `maria`, off by default; AI chat only |
+| `maria` | `ghcr.io/zayden-bots/maria:${IMAGE_TAG:-latest}` | `.env`, `maria.env` | 9104 | profile `maria`, off by default; AI chat and the 18+ party games |
 | `worker` | `ghcr.io/zayden-bots/worker:${IMAGE_TAG:-latest}` | `.env` | 9103 | scheduled jobs and broadcasts; needs `CUSTOM_BOT_KEYS` |
 | `dashboard` | `ghcr.io/zayden-bots/dashboard:${IMAGE_TAG:-latest}` | `.env`, `zayden.env` | 9101 | host port 3000 maps to container port 3000, reached through the tunnel (see below); needs `CUSTOM_BOT_KEYS` and `CUSTOM_BOT_ACTIVE_KEY` to act as bots other than Zayden |
 
