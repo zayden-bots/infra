@@ -12,6 +12,7 @@ zayden-graphics = { path = "platform/zayden-graphics" }
 accounts = { path = "modules/crates/accounts" }
 ai = { path = "modules/crates/ai" }
 arcade = { path = "modules/crates/arcade" }
+counting = { path = "modules/crates/counting" }
 deadlock = { path = "modules/crates/deadlock" }
 discover = { path = "modules/crates/discover" }
 destiny2 = { path = "modules/crates/destiny2" }
