@@ -29,6 +29,7 @@ levels = { path = "modules/crates/levels" }
 lfg = { path = "modules/crates/lfg" }
 llamad2 = { path = "modules/crates/llamad2" }
 marathon = { path = "modules/crates/marathon" }
+milestones = { path = "modules/crates/milestones" }
 misc = { path = "modules/crates/misc" }
 moderation = { path = "modules/crates/moderation" }
 music = { path = "modules/crates/music" }
