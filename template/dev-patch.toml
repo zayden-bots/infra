@@ -12,6 +12,7 @@ zayden-graphics = { path = "platform/zayden-graphics" }
 accounts = { path = "modules/crates/accounts" }
 ai = { path = "modules/crates/ai" }
 arcade = { path = "modules/crates/arcade" }
+contracts = { path = "modules/crates/contracts" }
 counting = { path = "modules/crates/counting" }
 deadlock = { path = "modules/crates/deadlock" }
 discover = { path = "modules/crates/discover" }
@@ -23,6 +24,7 @@ greetings = { path = "modules/crates/greetings" }
 honeypot = { path = "modules/crates/honeypot" }
 hosting = { path = "modules/crates/hosting" }
 jellyfin = { path = "modules/crates/jellyfin" }
+leaderboard = { path = "modules/crates/leaderboard" }
 levels = { path = "modules/crates/levels" }
 lfg = { path = "modules/crates/lfg" }
 llamad2 = { path = "modules/crates/llamad2" }
