@@ -36,6 +36,7 @@ music = { path = "modules/crates/music" }
 palworld = { path = "modules/crates/palworld" }
 party = { path = "modules/crates/party" }
 patreon = { path = "modules/crates/patreon" }
+profile = { path = "modules/crates/profile" }
 punishment = { path = "modules/crates/punishment" }
 reaction-roles = { path = "modules/crates/reaction-roles" }
 suggestions = { path = "modules/crates/suggestions" }
