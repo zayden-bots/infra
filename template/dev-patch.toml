@@ -10,6 +10,7 @@ zayden-graphics = { path = "platform/zayden-graphics" }
 
 [patch."https://github.com/zayden-bots/modules"]
 accounts = { path = "modules/crates/accounts" }
+activity = { path = "modules/crates/activity" }
 ai = { path = "modules/crates/ai" }
 arcade = { path = "modules/crates/arcade" }
 contracts = { path = "modules/crates/contracts" }

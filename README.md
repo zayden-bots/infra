@@ -4,29 +4,29 @@ Deployment and workspace tooling for the Zayden repos under the GitHub org `zayd
 
 The repos are checked out side by side in one parent folder:
 
-| Repo | Contents | Depends on |
-|---|---|---|
-| `schema` | migrations, `schema::MIGRATOR`, `schema::migrator()` | nothing |
-| `platform` | `zayden-core`, `zayden-app`, `zayden-graphics`, `bot-runtime` | `schema` |
-| `modules` | one crate per feature under `crates/` | `platform`, `schema` |
-| `bots` | the bot binaries (`bots/zayden/`, `llama`, `maria`, `worker`), `docker/Dockerfile.bot` | `modules`, `platform` |
-| `dashboard` | Topcoat dashboard (`web/`), `docker/Dockerfile.web` | `modules`, `platform`, `schema` |
-| `infra` | this repo | none |
+| Repo        | Contents                                                                               | Depends on                      |
+| ----------- | -------------------------------------------------------------------------------------- | ------------------------------- |
+| `schema`    | migrations, `schema::MIGRATOR`, `schema::migrator()`                                   | nothing                         |
+| `platform`  | `zayden-core`, `zayden-app`, `zayden-graphics`, `bot-runtime`                          | `schema`                        |
+| `modules`   | one crate per feature under `crates/`                                                  | `platform`, `schema`            |
+| `bots`      | the bot binaries (`bots/zayden/`, `llama`, `maria`, `worker`), `docker/Dockerfile.bot` | `modules`, `platform`           |
+| `dashboard` | Topcoat dashboard (`web/`), `docker/Dockerfile.web`                                    | `modules`, `platform`, `schema` |
+| `infra`     | this repo                                                                              | none                            |
 
 Dependencies only point up the table. `bots` and `dashboard` do not depend on each other.
 
 ## Layout
 
-| Path | Purpose |
-|---|---|
-| `docker-compose.yml` | Runs `zayden`, `llamabot`, `maria`, `worker` and `dashboard` from the GHCR images |
-| `config/zayden.toml` | The deployed config, shared by the bot and the dashboard |
-| `.env.example` | Placeholder-only list of environment variables |
-| `scripts/checkout.sh` | Clones missing sibling repos and links the config |
-| `scripts/dev-link.sh` | Toggles local `[patch]` entries for cross-repo work |
-| `scripts/sync-standards.sh` | Copies the shared tooling files into every Rust repo |
-| `template/` | Source of the shared tooling files and the dev patch |
-| `.github/workflows/ci.yml` | Validates the compose file, the scripts and the dev patch |
+| Path                        | Purpose                                                                           |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| `docker-compose.yml`        | Runs `zayden`, `llamabot`, `maria`, `worker` and `dashboard` from the GHCR images |
+| `config/zayden.toml`        | The deployed config, shared by the bot and the dashboard                          |
+| `.env.example`              | Placeholder-only list of environment variables                                    |
+| `scripts/checkout.sh`       | Clones missing sibling repos and links the config                                 |
+| `scripts/dev-link.sh`       | Toggles local `[patch]` entries for cross-repo work                               |
+| `scripts/sync-standards.sh` | Copies the shared tooling files into every Rust repo                              |
+| `template/`                 | Source of the shared tooling files and the dev patch                              |
+| `.github/workflows/ci.yml`  | Validates the compose file, the scripts and the dev patch                         |
 
 `template/` holds `rust-toolchain.toml`, `rustfmt.toml`, `clippy.toml`, `cargo-config.toml` (installed as `.cargo/config.toml`) and `dev-patch.toml`.
 
@@ -80,13 +80,13 @@ Compose reads `RUST_LOG` (default `info`), `IMAGE_TAG` (default `latest`), `METR
 
 `docker-compose.yml` runs these services from images pushed to GHCR by each repo's `images` CI job:
 
-| Service | Image | Env files | Metrics port | Notes |
-|---|---|---|---|---|
-| `zayden` | `ghcr.io/zayden-bots/zayden:${IMAGE_TAG:-latest}` | `.env`, `zayden.env` | 9100 | 1 GiB memory reservation, `palworld_uploads` volume; needs `CUSTOM_BOT_KEYS` and `CUSTOM_BOT_ACTIVE_KEY` so other bots can copy its emojis |
-| `llamabot` | `ghcr.io/zayden-bots/llama:${IMAGE_TAG:-latest}` | `.env`, `llamabot.env` | 9102 | Zayden's modules plus llamad2; see below |
-| `maria` | `ghcr.io/zayden-bots/maria:${IMAGE_TAG:-latest}` | `.env`, `maria.env` | 9104 | profile `maria`, off by default; AI chat and the 18+ party games |
-| `worker` | `ghcr.io/zayden-bots/worker:${IMAGE_TAG:-latest}` | `.env` | 9103 | scheduled jobs and broadcasts; needs `CUSTOM_BOT_KEYS` |
-| `dashboard` | `ghcr.io/zayden-bots/dashboard:${IMAGE_TAG:-latest}` | `.env`, `zayden.env` | 9101 | host port 3000 maps to container port 3000, reached through the tunnel (see below); needs `CUSTOM_BOT_KEYS` and `CUSTOM_BOT_ACTIVE_KEY` to act as bots other than Zayden |
+| Service     | Image                                                | Env files              | Metrics port | Notes                                                                                                                                                                    |
+| ----------- | ---------------------------------------------------- | ---------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `zayden`    | `ghcr.io/zayden-bots/zayden:${IMAGE_TAG:-latest}`    | `.env`, `zayden.env`   | 9100         | 1 GiB memory reservation, `palworld_uploads` volume; needs `CUSTOM_BOT_KEYS` and `CUSTOM_BOT_ACTIVE_KEY` so other bots can copy its emojis                               |
+| `llamabot`  | `ghcr.io/zayden-bots/llama:${IMAGE_TAG:-latest}`     | `.env`, `llamabot.env` | 9102         | Zayden's modules plus llamad2; see below                                                                                                                                 |
+| `maria`     | `ghcr.io/zayden-bots/maria:${IMAGE_TAG:-latest}`     | `.env`, `maria.env`    | 9104         | profile `maria`, off by default; AI chat and the 18+ party games                                                                                                         |
+| `worker`    | `ghcr.io/zayden-bots/worker:${IMAGE_TAG:-latest}`    | `.env`                 | 9103         | scheduled jobs and broadcasts; needs `CUSTOM_BOT_KEYS`                                                                                                                   |
+| `dashboard` | `ghcr.io/zayden-bots/dashboard:${IMAGE_TAG:-latest}` | `.env`, `zayden.env`   | 9101         | host port 3000 maps to container port 3000, reached through the tunnel (see below); needs `CUSTOM_BOT_KEYS` and `CUSTOM_BOT_ACTIVE_KEY` to act as bots other than Zayden |
 
 Every service mounts `config/zayden.toml` read-only at `/app/config.toml`. The metrics ports are published on `${METRICS_HOST:-127.0.0.1}`; set `METRICS_HOST` in `.env` to the interface your Prometheus scrapes. `zayden` and `llamabot` can also mount `config/radio.toml` at `/app/radio.toml`; that mount is commented out in the compose file until you create the file.
 
@@ -94,17 +94,17 @@ Deploy in this order:
 
 1. The bots (`zayden`, `llamabot` and, if enabled, `maria`) and the worker, together. All of them run migrations on startup.
 
-   ```sh
-   docker compose pull zayden llamabot worker && docker compose up -d zayden llamabot worker
-   ```
+    ```sh
+    docker compose pull zayden llamabot worker && docker compose up -d zayden llamabot worker
+    ```
 
-   With Maria enabled, add `maria` to both commands, or set `COMPOSE_PROFILES=maria` first.
+    With Maria enabled, add `maria` to both commands, or set `COMPOSE_PROFILES=maria` first.
 
 2. The dashboard.
 
-   ```sh
-   docker compose pull dashboard && docker compose up -d dashboard
-   ```
+    ```sh
+    docker compose pull dashboard && docker compose up -d dashboard
+    ```
 
 ### Dashboard behind the tunnel
 
