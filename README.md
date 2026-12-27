@@ -160,7 +160,7 @@ Push upstream first. Then, in each downstream repo, in the order `platform`, `mo
 3. Run the checks.
 4. Commit `Cargo.lock`.
 
-Use one ref per org repository: never give two entries for the same repo different `branch`, `tag` or `rev` values. CI enforces this in `modules`, `bots` and `dashboard`.
+Use one ref per org repository: never give two entries for the same repo different `branch`, `tag` or `rev` values. CI enforces this in `platform`, `modules`, `bots` and `dashboard`, after moving the org crates to their newest commits. A downstream run therefore only passes once the upstream change it needs is pushed.
 
 ## CI
 
