@@ -29,6 +29,7 @@ leaderboard = { path = "modules/crates/leaderboard" }
 levels = { path = "modules/crates/levels" }
 lfg = { path = "modules/crates/lfg" }
 llamad2 = { path = "modules/crates/llamad2" }
+logging = { path = "modules/crates/logging" }
 marathon = { path = "modules/crates/marathon" }
 marketplace = { path = "modules/crates/marketplace" }
 milestones = { path = "modules/crates/milestones" }
